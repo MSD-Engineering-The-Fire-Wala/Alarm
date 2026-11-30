@@ -160,10 +160,10 @@ header.nav .wrap{display:flex;align-items:center;justify-content:space-between;g
 
 /* equipment */
 .equip{background:var(--soft)}
-.eq-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px;padding:10px 0}
+.eq-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 28px;padding:10px 0}
 .eq{display:flex;flex-direction:column;align-items:center;text-align:center}
 .eq.up{flex-direction:column-reverse}
-.eq img{height:118px;width:auto;filter:drop-shadow(0 14px 18px rgba(0,53,107,.16));transition:transform .3s}
+.eq img{height:190px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 16px 20px rgba(0,53,107,.18));transition:transform .3s}
 .eq:hover img{transform:translateY(-6px) scale(1.04)}
 .eq .ln{position:relative;width:2px;height:34px;background:repeating-linear-gradient(var(--navy) 0 4px,transparent 4px 8px);margin:6px 0}
 .eq.down .ln::before,.eq.up .ln::after{content:"";position:absolute;left:50%;width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(230,59,38,.18);transform:translateX(-50%)}
@@ -279,7 +279,6 @@ footer a:hover{color:#fff}
 /* responsive */
 @media (max-width:1080px){
   .menu a:not(.btn){display:none}
-  .eq-grid{grid-template-columns:repeat(4,1fr)}
   .ind-grid{grid-template-columns:repeat(2,1fr)}
   }
 @media (max-width:900px){
@@ -292,7 +291,7 @@ footer a:hover{color:#fff}
   .rev-track{flex-direction:row;width:max-content;animation-name:revH}
   .rev{width:290px;margin:0 14px 0 0;display:flex;flex-direction:column}
   .rev p{flex:1}
-  .eq-grid{grid-template-columns:repeat(3,1fr)}
+  .eq-grid{grid-template-columns:1fr 1fr}
   .vids{gap:12px}
   .vid .cap{padding:12px 12px 14px;font-size:12.5px}
   .vid .cap b{font-size:14px}
@@ -323,7 +322,7 @@ footer a:hover{color:#fff}
   .eq.up{flex-direction:column}
   .eq.up .ln::after{display:none}
   .eq.up .ln::before{content:"";position:absolute;left:50%;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(230,59,38,.18);transform:translateX(-50%)}
-  .eq img{height:82px}
+  .eq img{height:120px}
   .eq .ln{height:20px}
   .eq .lab{font-size:11px;padding:5px 8px 5px 5px;gap:6px;white-space:normal;text-align:left}
   .eq .lab i{font-size:10px;padding:2px 5px}
@@ -570,19 +569,13 @@ footer a:hover{color:#fff}
     <div class="head center reveal">
       <span class="tag">What we supply &amp; install</span>
       <h2>Complete fire alarm equipment — one team</h2>
-      <p>Conventional and addressable systems, with every device installed and tested by our own team.</p>
+      <p>Quality devices for conventional and addressable systems — supplied, installed and tested by our own team.</p>
     </div>
     <div class="eq-grid">
-      <div class="eq up reveal"><img src="assets/3d/smoke-detector.svg" alt="Smoke Detector" loading="lazy" width="200" height="170"><span class="ln" aria-hidden="true"></span><span class="lab"><i>01</i>Smoke Detector</span></div>
-      <div class="eq down reveal"><img src="assets/3d/heat-detector.svg" alt="Heat Detector" loading="lazy" width="200" height="170"><span class="ln" aria-hidden="true"></span><span class="lab"><i>02</i>Heat Detector</span></div>
-      <div class="eq up reveal"><img src="assets/3d/multi-sensor.svg" alt="Multi-Sensor Detector" loading="lazy" width="200" height="170"><span class="ln" aria-hidden="true"></span><span class="lab"><i>03</i>Multi-Sensor Detector</span></div>
-      <div class="eq down reveal"><img src="assets/3d/beam-detector.svg" alt="Beam Detector" loading="lazy" width="200" height="170"><span class="ln" aria-hidden="true"></span><span class="lab"><i>04</i>Beam Detector</span></div>
-      <div class="eq up reveal"><img src="assets/3d/call-point.svg" alt="Manual Call Point" loading="lazy" width="200" height="170"><span class="ln" aria-hidden="true"></span><span class="lab"><i>05</i>Manual Call Point</span></div>
-      <div class="eq down reveal"><img src="assets/3d/hooter.svg" alt="Hooter / Sounder" loading="lazy" width="200" height="170"><span class="ln" aria-hidden="true"></span><span class="lab"><i>06</i>Hooter / Sounder</span></div>
-      <div class="eq up reveal"><img src="assets/3d/response-indicator.svg" alt="Response Indicator" loading="lazy" width="200" height="170"><span class="ln" aria-hidden="true"></span><span class="lab"><i>07</i>Response Indicator</span></div>
-      <div class="eq down reveal"><img src="assets/3d/control-panel.svg" alt="Fire Alarm Panel" loading="lazy" width="200" height="170"><span class="ln" aria-hidden="true"></span><span class="lab"><i>08</i>Fire Alarm Panel</span></div>
-      <div class="eq up reveal"><img src="assets/3d/battery.svg" alt="Backup Battery" loading="lazy" width="200" height="170"><span class="ln" aria-hidden="true"></span><span class="lab"><i>09</i>Backup Battery</span></div>
-      <div class="eq down reveal"><img src="assets/3d/cable.svg" alt="Fire Alarm Cable" loading="lazy" width="200" height="170"><span class="ln" aria-hidden="true"></span><span class="lab"><i>10</i>Fire Alarm Cable</span></div>
+      <div class="eq up reveal"><img src="assets/equipment/smoke-detector.webp" alt="Smoke Detector" loading="lazy"><span class="ln" aria-hidden="true"></span><span class="lab"><i>01</i>Smoke Detector</span></div>
+      <div class="eq down reveal"><img src="assets/equipment/manual-call-point.webp" alt="Manual Call Point" loading="lazy"><span class="ln" aria-hidden="true"></span><span class="lab"><i>02</i>Manual Call Point</span></div>
+      <div class="eq up reveal"><img src="assets/equipment/hooter.webp" alt="Hooter / Sounder" loading="lazy"><span class="ln" aria-hidden="true"></span><span class="lab"><i>03</i>Hooter / Sounder</span></div>
+      <div class="eq down reveal"><img src="assets/equipment/fire-alarm-cable.webp" alt="Fire Alarm Cable" loading="lazy"><span class="ln" aria-hidden="true"></span><span class="lab"><i>04</i>Fire Alarm Cable</span></div>
     </div>
     <div class="mt-cta"><a href="#quote" class="btn btn-red">Get a Quote for Your Building <svg><use href="#i-arrow"/></svg></a></div>
   </div>

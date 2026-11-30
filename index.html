@@ -45,7 +45,7 @@
 <style>
 :root{
   --red:#E63B26; --red-d:#c42d1a; --red-soft:#fdecea;
-  --navy:#004890; --navy-d:#00356b; --ink:#0b1b2e; --night:#081526;
+  --navy:#004890; --navy-d:#00356b; --ink:#00356b; --night:#003a75;
   --orange:#E87010; --teal:#00A0B0; --green-d:#16a34a;
   --text:#1d2633; --muted:#5d6673; --line:#e5e9ef; --soft:#f4f6f9;
   --shadow:0 12px 34px rgba(8,21,38,.10); --shadow-lg:0 28px 70px rgba(8,21,38,.28);
@@ -77,7 +77,7 @@ section{padding:88px 0;scroll-margin-top:72px}
 .btn-green{background:var(--green-d);color:#fff}
 
 /* header */
-.bar{background:var(--night);color:#cbd6e4;font-size:13px}
+.bar{background:#00356b;color:#cbd6e4;font-size:13px}
 .bar .wrap{display:flex;justify-content:space-between;gap:10px;padding-top:7px;padding-bottom:7px}
 .bar b{color:#fff}
 .bar a:hover{color:#fff}
@@ -94,7 +94,7 @@ header.nav .wrap{display:flex;align-items:center;justify-content:space-between;g
 .menu .btn{padding:11px 18px;font-size:14px}
 
 /* hero */
-.hero{position:relative;background:radial-gradient(800px 500px at 80% 30%,rgba(230,59,38,.28),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(0,72,144,.45),transparent 60%),var(--night);color:#c9d5e4;padding:64px 0 76px;overflow:hidden}
+.hero{position:relative;background:radial-gradient(800px 500px at 85% 20%,rgba(230,59,38,.22),transparent 60%),linear-gradient(135deg,#00356b 0%,#004890 60%,#0a5aa8 100%);color:#d6e3f3;padding:64px 0 76px;overflow:hidden}
 .hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
 .pulse{display:inline-flex;align-items:center;gap:10px;background:rgba(230,59,38,.12);border:1px solid rgba(230,59,38,.4);color:#ffb4a9;font-weight:600;font-size:13.5px;padding:7px 14px;border-radius:999px}
@@ -105,7 +105,7 @@ header.nav .wrap{display:flex;align-items:center;justify-content:space-between;g
 .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 34px}
 .facts{display:flex;flex-wrap:wrap;gap:28px}
 .facts div b{display:block;font-family:var(--h);font-size:28px;font-weight:800;color:#fff;line-height:1.1}
-.facts div span{font-size:13px;color:#9fb0c4}
+.facts div span{font-size:13px;color:#c3d4e8}
 
 /* hero form */
 .form-card{background:#fff;border-radius:22px;box-shadow:var(--shadow-lg);padding:26px 24px 22px;scroll-margin-top:90px;border-top:5px solid var(--red);color:var(--text)}
@@ -149,51 +149,36 @@ header.nav .wrap{display:flex;align-items:center;justify-content:space-between;g
 .submit-cell .btn{font-size:16px}
 
 /* marquee */
-.logos{padding:0 0 70px}
+.logos{padding:46px 0 0}
 .logos p{text-align:center;font-family:var(--h);font-weight:700;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
 .marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.track{display:flex;gap:18px;width:max-content;animation:slide 40s linear infinite}
+.track{display:flex;gap:20px;width:max-content;animation:slide 40s linear infinite}
 .marq:hover .track{animation-play-state:paused}
-.track div{width:104px;height:104px;border:1px solid var(--line);border-radius:16px;display:grid;place-items:center;padding:10px;background:#fff;flex:none}
+.track div{width:136px;height:136px;border:1px solid var(--line);border-radius:16px;display:grid;place-items:center;padding:10px;background:#fff;flex:none}
 .track img{max-height:100%;width:auto;object-fit:contain}
 
-/* systems */
-.systems{background:var(--soft)}
-.sys-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.sys{background:#fff;border-radius:22px;padding:30px;box-shadow:var(--shadow);position:relative;overflow:hidden;display:flex;flex-direction:column}
-.sys.dark{background:linear-gradient(150deg,var(--ink),#0f2c4f);color:#c9d5e4}
-.sys.dark h3{color:#fff}
-.sys .lbl{display:inline-block;font-family:var(--h);font-weight:700;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--red-soft);color:var(--red-d);margin-bottom:14px;align-self:flex-start}
-.sys.dark .lbl{background:rgba(255,255,255,.1);color:#ffb4a9}
-.sys h3{font-size:26px;font-weight:800;margin-bottom:8px}
-.sys > p{font-size:15.5px;color:var(--muted)}
-.sys.dark > p{color:#b2c1d3}
-.sys .btn{align-self:flex-start}
-.sys .one{font-size:16px;color:var(--muted);margin-bottom:16px}
-.sys .one b{color:var(--ink)}
-.sys.dark .one{color:#b2c1d3}.sys.dark .one b{color:#fff}
-.sys .diag{width:100%;height:auto;margin:4px 0 18px;background:var(--soft);border-radius:14px;padding:12px}
-.sys.dark .diag{background:rgba(255,255,255,.06)}
-.sys .best{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.sys .best span{font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--soft);color:var(--ink)}
-.sys.dark .best span{background:rgba(255,255,255,.1);color:#fff}
-.devices{margin-top:26px;background:#fff;border-radius:22px;padding:22px 24px;box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.dev{text-align:center;padding:6px}
-.dev img{height:66px;width:auto;margin:0 auto 8px}
-.dev b{display:block;font-size:13.5px;color:var(--ink);font-family:var(--h)}
-.dev span{font-size:12px;color:var(--muted)}
-.codes{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+
+/* equipment */
+.equip{background:var(--soft)}
+.eq-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.eq{background:#fff;border-radius:20px;padding:18px 12px 16px;text-align:center;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;transition:transform .2s}
+.eq:hover{transform:translateY(-5px)}
+.eq img{height:104px;width:auto;margin-bottom:12px}
+.eq span{display:inline-block;background:var(--navy);color:#fff;font-family:var(--h);font-weight:700;font-size:12.5px;padding:6px 12px;border-radius:999px}
+.codes{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:28px}
 .codes span{font-size:13px;font-weight:600;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px}
+.mt-cta{text-align:center;margin-top:26px}
 
 /* videos */
+.work{padding-top:46px}
 .vids{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.vid{border-radius:22px;overflow:hidden;background:var(--ink);box-shadow:var(--shadow);display:flex;flex-direction:column}
+.vid{border-radius:22px;overflow:hidden;background:var(--navy);box-shadow:var(--shadow);display:flex;flex-direction:column}
 .vid .v{position:relative;aspect-ratio:4/5;overflow:hidden;background:#0f1d2e}
 .vid video{width:100%;height:100%;object-fit:cover;cursor:pointer}
 .vid .num{position:absolute;left:14px;top:14px;background:var(--red);color:#fff;font-family:var(--h);font-weight:800;font-size:13px;padding:5px 10px;border-radius:999px}
 .vid .mute{position:absolute;right:12px;top:14px;display:flex;gap:5px;align-items:center;background:rgba(0,0,0,.55);color:#fff;font-size:11.5px;font-weight:600;padding:5px 9px;border-radius:999px}
 .vid .mute svg{width:13px;height:13px}
-.vid .cap{padding:18px 20px 20px;color:#b9c7d8;font-size:14px}
+.vid .cap{padding:18px 20px 20px;color:#d2e0f0;font-size:14px}
 .vid .cap b{display:block;color:#fff;font-family:var(--h);font-size:16.5px;margin-bottom:4px}
 
 /* industries */
@@ -210,16 +195,15 @@ header.nav .wrap{display:flex;align-items:center;justify-content:space-between;g
 
 
 /* trust */
-.trust{background:var(--night);color:#b9c7d8}
+.trust{background:linear-gradient(160deg,#00356b,#004890);color:#cfdcec}
 .trust .head h2{color:#fff}
-.trust .head p{color:#9fb0c4}
+.trust .head p{color:#c3d4e8}
 .trust-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px}
 .certs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.cert{background:#fff;border-radius:16px;padding:10px;cursor:zoom-in;border:0;text-align:left;transition:transform .2s}
+.cert{background:none;padding:0;cursor:zoom-in;border:0;text-align:center;transition:transform .2s;color:inherit}
 .cert:hover{transform:translateY(-4px)}
-.cert img{width:100%;height:210px;object-fit:contain;background:var(--soft);border-radius:10px}
-.cert b{display:block;font-family:var(--h);font-size:14px;color:var(--ink);margin:10px 4px 2px}
-.cert span{display:block;font-size:12px;color:var(--red);font-weight:600;margin:0 4px 4px}
+.cert img{width:100%;height:auto;aspect-ratio:7/10;object-fit:cover;border-radius:6px;box-shadow:0 14px 30px rgba(0,0,0,.28)}
+.cert b{display:block;font-family:var(--h);font-size:14px;color:#fff;margin:12px 0 0}
 .scope{margin-top:16px;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;font-size:14px}
 .scope b{color:#fff}
 .revs{display:grid;gap:14px}
@@ -259,7 +243,7 @@ details p{padding:0 0 18px;color:#46505c;font-size:15px}
 .final .btn{background:#fff;color:var(--red-d);margin-top:20px}
 
 /* footer */
-footer{background:var(--night);color:#93a4b8;font-size:14px;padding:46px 0 24px}
+footer{background:#00356b;color:#b9cbe0;font-size:14px;padding:46px 0 24px}
 .foot{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.2fr;gap:28px}
 footer .logo b{color:#fff}
 footer .logo small,footer .logo em{color:#93a4b8}
@@ -285,7 +269,7 @@ footer a:hover{color:#fff}
 /* responsive */
 @media (max-width:1080px){
   .menu a:not(.btn){display:none}
-  .devices{grid-template-columns:repeat(3,1fr)}
+  .eq-grid{grid-template-columns:repeat(4,1fr)}
   .ind-grid{grid-template-columns:repeat(2,1fr)}
   }
 @media (max-width:900px){
@@ -293,7 +277,8 @@ footer a:hover{color:#fff}
   .bar .hide-m{display:none}
   .hero{padding:40px 0 56px}
   .hero .wrap{grid-template-columns:1fr;gap:40px}
-    .sys-grid,.trust-grid,.faq{grid-template-columns:1fr}
+    .trust-grid,.faq{grid-template-columns:1fr}
+  .eq-grid{grid-template-columns:repeat(3,1fr)}
   .vids{gap:12px}
   .vid .cap{padding:12px 12px 14px;font-size:12.5px}
   .vid .cap b{font-size:14px}
@@ -315,12 +300,16 @@ footer a:hover{color:#fff}
   .facts{gap:20px}
   .facts div b{font-size:23px}
     .form-card{padding:24px 18px 20px}
-  .grid4{grid-template-columns:1fr}
-  .span2{grid-column:auto}
+  .grid4{grid-template-columns:1fr 1fr;gap:10px}
+  .span2{grid-column:span 2}
+  .field label{font-size:11.5px}
+  .field input,.field select,.field textarea{font-size:14px;padding:11px 10px}
   .svc span{font-size:13px;padding:8px 12px}
-  .devices{grid-template-columns:repeat(2,1fr);padding:16px}
-  .sys{padding:24px 20px}
-  .sys h3{font-size:22px}
+  .eq-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .eq{padding:14px 8px 12px;border-radius:16px}
+  .eq img{height:78px}
+  .eq span{font-size:11px;padding:5px 9px}
+  .track div{width:108px;height:108px}
   .ind-grid{grid-template-columns:1fr 1fr;gap:10px}
   .ic .tx{padding:10px 11px 12px}
   .ic b{font-size:13.5px}
@@ -333,8 +322,8 @@ footer a:hover{color:#fff}
   .vid .num{left:6px;top:6px;font-size:10px;padding:3px 7px}
   .vid .mute{right:6px;top:6px;font-size:0;padding:4px}
   .vid .mute svg{width:12px;height:12px}
-  .certs{grid-template-columns:1fr 1fr}
-  .cert img{height:170px}
+  .certs{grid-template-columns:repeat(3,1fr);gap:10px}
+  .cert b{font-size:11.5px;margin-top:8px;line-height:1.3}
   .foot{grid-template-columns:1fr}
   .mbar{display:grid}
   .wa-float{display:none}
@@ -362,7 +351,7 @@ footer a:hover{color:#fff}
       <span><small>MSD Engineering</small><b>THE FIRE WALA<sup>®</sup></b><em>ISO 9001:2015 Certified</em></span>
     </a>
     <nav class="menu">
-      <a href="#systems">Systems</a><a href="#work">Our Work</a><a href="#trust">Certificates</a><a href="#faq">FAQ</a>
+      <a href="#systems">Equipment</a><a href="#work">Our Work</a><a href="#trust">Certificates</a><a href="#faq">FAQ</a>
       <a href="#quote" class="btn btn-red">Book FREE Survey</a>
     </nav>
   </div>
@@ -499,7 +488,7 @@ footer a:hover{color:#fff}
 </div>
 
 <!-- VIDEOS -->
-<section id="work">
+<section id="work" class="work">
   <div class="wrap">
     <div class="head reveal">
       <span class="tag">From our sites</span>
@@ -514,68 +503,28 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<!-- SYSTEMS -->
-<section class="systems" id="systems">
+<!-- EQUIPMENT -->
+<section class="equip" id="systems">
   <div class="wrap">
     <div class="head center reveal">
-      <span class="tag">Choose your system</span>
-      <h2>Conventional or Addressable?</h2>
-      <p>We recommend the right one after a FREE site survey.</p>
+      <span class="tag">What we supply &amp; install</span>
+      <h2>Complete fire alarm equipment — one team</h2>
+      <p>Conventional and addressable systems, with every device installed and tested by our own team.</p>
     </div>
-    <div class="sys-grid">
-      <div class="sys reveal">
-        <span class="lbl">Small &amp; medium buildings</span>
-        <h3>Conventional</h3>
-        <p class="one">Panel shows <b>which zone</b> is in alarm.</p>
-        <svg class="diag" viewBox="0 0 320 150" role="img" aria-label="Conventional system: panel shows which zone is in alarm">
-          <rect x="8" y="35" width="70" height="80" rx="8" fill="#0b1b2e"/>
-          <rect x="16" y="43" width="54" height="22" rx="3" fill="#1f8f5a"/><text x="43" y="58" text-anchor="middle" font-family="Arial" font-weight="700" font-size="9" fill="#fff">ZONE 2</text>
-          <circle cx="24" cy="80" r="5" fill="#8a96a6"/><circle cx="43" cy="80" r="5" fill="#E63B26"/><circle cx="62" cy="80" r="5" fill="#8a96a6"/>
-          <text x="43" y="103" text-anchor="middle" font-family="Arial" font-size="8" fill="#9fb0c4">PANEL</text>
-          <g fill="none" stroke="#c9d2dd" stroke-width="2"><path d="M78 55h30v-30h20M78 75h50M78 95h30v30h20"/></g>
-          <g font-family="Arial" font-weight="700" font-size="9">
-            <rect x="128" y="10" width="184" height="30" rx="8" fill="#f4f6f9" stroke="#e5e9ef"/><text x="140" y="29" fill="#5d6673">ZONE 1</text>
-            <rect x="128" y="60" width="184" height="30" rx="8" fill="#fdecea" stroke="#E63B26" stroke-width="1.5"/><text x="140" y="79" fill="#c42d1a">ZONE 2 · ALARM</text>
-            <rect x="128" y="110" width="184" height="30" rx="8" fill="#f4f6f9" stroke="#e5e9ef"/><text x="140" y="129" fill="#5d6673">ZONE 3</text>
-          </g>
-          <g fill="#fff" stroke="#9aa6b5" stroke-width="1.5"><circle cx="232" cy="25" r="7"/><circle cx="262" cy="25" r="7"/><circle cx="292" cy="25" r="7"/><circle cx="262" cy="125" r="7"/><circle cx="292" cy="125" r="7"/><circle cx="232" cy="125" r="7"/></g>
-          <g fill="#fff" stroke="#E63B26" stroke-width="2"><circle cx="232" cy="75" r="7"/><circle cx="262" cy="75" r="7"/><circle cx="292" cy="75" r="7"/></g>
-          <g fill="#E63B26"><circle cx="232" cy="75" r="2.5"/><circle cx="262" cy="75" r="2.5"/><circle cx="292" cy="75" r="2.5"/></g>
-        </svg>
-        <div class="best"><span>🏪 Shops</span><span>🏢 Offices</span><span>🩺 Clinics</span><span>🏫 Schools</span></div>
-        <a href="#quote" class="btn btn-red" data-pkg="Conventional system">Get Quote</a>
-      </div>
-      <div class="sys dark reveal">
-        <span class="lbl">Large &amp; high-risk buildings</span>
-        <h3>Addressable</h3>
-        <p class="one">Panel shows the <b>exact device &amp; room</b>.</p>
-        <svg class="diag" viewBox="0 0 320 150" role="img" aria-label="Addressable system: panel shows the exact device and room in alarm">
-          <rect x="8" y="35" width="70" height="80" rx="8" fill="#fff"/>
-          <rect x="15" y="43" width="56" height="30" rx="3" fill="#1f8f5a"/><text x="43" y="56" text-anchor="middle" font-family="Arial" font-weight="700" font-size="8" fill="#fff">DET 04</text><text x="43" y="67" text-anchor="middle" font-family="Arial" font-weight="700" font-size="8" fill="#fff">ROOM 204</text>
-          <circle cx="24" cy="88" r="5" fill="#E63B26"/><circle cx="43" cy="88" r="5" fill="#cbd5df"/><circle cx="62" cy="88" r="5" fill="#cbd5df"/>
-          <text x="43" y="107" text-anchor="middle" font-family="Arial" font-size="8" fill="#5d6673">PANEL</text>
-          <path d="M78 60 H110 V18 H300 V132 H110 V90 H78" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2" stroke-dasharray="5 4"/>
-          <g font-family="Arial" font-weight="700" font-size="8" text-anchor="middle">
-            <g fill="#0f2c4f" stroke="#9fb7d3" stroke-width="1.5"><circle cx="150" cy="18" r="11"/><circle cx="205" cy="18" r="11"/><circle cx="260" cy="18" r="11"/><circle cx="300" cy="75" r="11"/><circle cx="205" cy="132" r="11"/><circle cx="150" cy="132" r="11"/></g>
-            <text x="150" y="21" fill="#cfe0f2">01</text><text x="205" y="21" fill="#cfe0f2">02</text><text x="260" y="21" fill="#cfe0f2">03</text><text x="205" y="135" fill="#cfe0f2">05</text><text x="150" y="135" fill="#cfe0f2">06</text>
-            <circle cx="260" cy="132" r="13" fill="#E63B26"/><text x="260" y="135" fill="#fff">04</text>
-            <text x="300" y="78" fill="#cfe0f2">MCP</text>
-          </g>
-          <rect x="226" y="88" width="68" height="20" rx="10" fill="#E63B26"/><text x="260" y="101" text-anchor="middle" font-family="Arial" font-weight="700" font-size="8.5" fill="#fff">ROOM 204</text>
-        </svg>
-        <div class="best"><span>🏥 Hospitals</span><span>🏨 Hotels</span><span>🛍️ Malls</span><span>🏭 Factories</span></div>
-        <a href="#quote" class="btn btn-red" data-pkg="Addressable system">Get Quote</a>
-      </div>
-    </div>
-    <div class="devices reveal">
-      <div class="dev"><img src="assets/3d/smoke-detector.svg" alt="" loading="lazy"><b>Smoke Detector</b><span>Rooms &amp; corridors</span></div>
-      <div class="dev"><img src="assets/3d/heat-detector.svg" alt="" loading="lazy"><b>Heat Detector</b><span>Kitchens &amp; DG rooms</span></div>
-      <div class="dev"><img src="assets/3d/call-point.svg" alt="" loading="lazy"><b>Call Point</b><span>Near every exit</span></div>
-      <div class="dev"><img src="assets/3d/hooter.svg" alt="" loading="lazy"><b>Hooter</b><span>Audible on all floors</span></div>
-      <div class="dev"><img src="assets/3d/response-indicator.svg" alt="" loading="lazy"><b>Response Indicator</b><span>Outside closed rooms</span></div>
-      <div class="dev"><img src="assets/3d/control-panel.svg" alt="" loading="lazy"><b>Control Panel</b><span>With battery backup</span></div>
+    <div class="eq-grid">
+      <div class="eq reveal"><img src="assets/3d/smoke-detector.svg" alt="Smoke Detector" loading="lazy" width="200" height="170"><span>Smoke Detector</span></div>
+      <div class="eq reveal"><img src="assets/3d/heat-detector.svg" alt="Heat Detector" loading="lazy" width="200" height="170"><span>Heat Detector</span></div>
+      <div class="eq reveal"><img src="assets/3d/multi-sensor.svg" alt="Multi-Sensor Detector" loading="lazy" width="200" height="170"><span>Multi-Sensor Detector</span></div>
+      <div class="eq reveal"><img src="assets/3d/beam-detector.svg" alt="Beam Detector" loading="lazy" width="200" height="170"><span>Beam Detector</span></div>
+      <div class="eq reveal"><img src="assets/3d/call-point.svg" alt="Manual Call Point" loading="lazy" width="200" height="170"><span>Manual Call Point</span></div>
+      <div class="eq reveal"><img src="assets/3d/hooter.svg" alt="Hooter / Sounder" loading="lazy" width="200" height="170"><span>Hooter / Sounder</span></div>
+      <div class="eq reveal"><img src="assets/3d/response-indicator.svg" alt="Response Indicator" loading="lazy" width="200" height="170"><span>Response Indicator</span></div>
+      <div class="eq reveal"><img src="assets/3d/control-panel.svg" alt="Fire Alarm Panel" loading="lazy" width="200" height="170"><span>Fire Alarm Panel</span></div>
+      <div class="eq reveal"><img src="assets/3d/battery.svg" alt="Backup Battery" loading="lazy" width="200" height="170"><span>Backup Battery</span></div>
+      <div class="eq reveal"><img src="assets/3d/cable.svg" alt="Fire Alarm Cable" loading="lazy" width="200" height="170"><span>Fire Alarm Cable</span></div>
     </div>
     <div class="codes"><span>NBC Part 4</span><span>IS 2189</span><span>Local Fire Authority norms</span><span>Fire NOC-ready documents</span></div>
+    <div class="mt-cta"><a href="#quote" class="btn btn-red">Get a Quote for Your Building <svg><use href="#i-arrow"/></svg></a></div>
   </div>
 </section>
 
@@ -610,9 +559,9 @@ footer a:hover{color:#fff}
     <div class="trust-grid">
       <div class="reveal">
         <div class="certs">
-          <button class="cert" data-full="assets/certs/iso-7202.webp" aria-label="View ISO 7202:2018 certificate"><img src="assets/certs/thumb-iso-7202.webp" alt="ISO 7202:2018 Certificate of Compliance" loading="lazy"><b>ISO 7202:2018</b><span>FRE-MSD-2306211</span></button>
-          <button class="cert" data-full="assets/certs/udyam-msme.webp" aria-label="View Udyam registration certificate"><img src="assets/certs/thumb-udyam-msme.webp" alt="Udyam MSME Registration Certificate" loading="lazy"><b>MSME / Udyam</b><span>UDYAM-CG-14-0022637</span></button>
-          <button class="cert" data-full="assets/certs/trademark.webp" aria-label="View trademark registration certificate"><img src="assets/certs/thumb-trademark.webp" alt="Trade Mark Registration Certificate" loading="lazy"><b>Trademark ®</b><span>No. 5645830</span></button>
+          <button class="cert" data-full="assets/certs/iso-7202.webp" aria-label="View ISO 7202:2018 certificate"><img src="assets/certs/thumb-iso-7202.webp" alt="ISO 7202:2018 Certificate of Compliance" loading="lazy"><b>ISO 7202:2018 Certificate</b></button>
+          <button class="cert" data-full="assets/certs/udyam-msme.webp" aria-label="View Udyam registration certificate"><img src="assets/certs/thumb-udyam-msme.webp" alt="Udyam MSME Registration Certificate" loading="lazy"><b>MSME Udyam Registration</b></button>
+          <button class="cert" data-full="assets/certs/trademark.webp" aria-label="View trademark registration certificate"><img src="assets/certs/thumb-trademark.webp" alt="Trade Mark Registration Certificate" loading="lazy"><b>Trademark Registration</b></button>
         </div>
         <p class="scope"><b>Certified scope includes</b> all type fire alarm system supply &amp; installation, hydrant &amp; sprinkler, suppression, extinguishers, mock drills, design &amp; consulting and AMC.</p>
       </div>

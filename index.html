@@ -160,13 +160,17 @@ header.nav .wrap{display:flex;align-items:center;justify-content:space-between;g
 
 /* equipment */
 .equip{background:var(--soft)}
-.eq-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
-.eq{background:#fff;border-radius:20px;padding:18px 12px 16px;text-align:center;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;transition:transform .2s}
-.eq:hover{transform:translateY(-5px)}
-.eq img{height:104px;width:auto;margin-bottom:12px}
-.eq span{display:inline-block;background:var(--navy);color:#fff;font-family:var(--h);font-weight:700;font-size:12.5px;padding:6px 12px;border-radius:999px}
-.codes{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:28px}
-.codes span{font-size:13px;font-weight:600;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px}
+.eq-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px;padding:10px 0}
+.eq{display:flex;flex-direction:column;align-items:center;text-align:center}
+.eq.up{flex-direction:column-reverse}
+.eq img{height:118px;width:auto;filter:drop-shadow(0 14px 18px rgba(0,53,107,.16));transition:transform .3s}
+.eq:hover img{transform:translateY(-6px) scale(1.04)}
+.eq .ln{position:relative;width:2px;height:34px;background:repeating-linear-gradient(var(--navy) 0 4px,transparent 4px 8px);margin:6px 0}
+.eq.down .ln::before,.eq.up .ln::after{content:"";position:absolute;left:50%;width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(230,59,38,.18);transform:translateX(-50%)}
+.eq.down .ln::before{top:-5px}
+.eq.up .ln::after{bottom:-5px}
+.eq .lab{display:inline-flex;align-items:center;gap:8px;font-family:var(--h);font-weight:700;font-size:13.5px;color:var(--navy);background:#fff;border:1.5px solid var(--navy);border-radius:8px;padding:6px 11px 6px 6px;box-shadow:0 6px 14px rgba(0,53,107,.10);white-space:nowrap}
+.eq .lab i{font-style:normal;background:var(--navy);color:#fff;font-size:11px;border-radius:5px;padding:3px 6px}
 .mt-cta{text-align:center;margin-top:26px}
 
 /* videos */
@@ -230,7 +234,7 @@ details[open] summary::after{transform:rotate(45deg)}
 details p{padding:0 0 18px;color:#46505c;font-size:15px}
 
 /* final */
-.final{padding:0 0 90px}
+.final{padding:0 0 80px}
 .final .box{background:linear-gradient(120deg,var(--red) 0%,#c42d1a 55%,#8f1c0b 100%);border-radius:28px;padding:48px;color:#ffe3de;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;position:relative;overflow:hidden}
 .final .box::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;background:url(assets/img/flame.png) no-repeat center/contain;opacity:.12}
 .final h2{color:#fff;font-size:clamp(26px,3.4vw,38px);font-weight:800;margin-bottom:10px}
@@ -260,6 +264,10 @@ footer a:hover{color:#fff}
 .mbar svg{width:18px;height:18px}
 .mbar .c{background:var(--ink)}.mbar .w{background:var(--green-d)}.mbar .q{background:var(--red)}
 
+@media (max-width:360px){
+  .final .nums{grid-template-columns:1fr}
+  .final .nums a.js-wa{grid-column:auto;justify-content:flex-start}
+}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(230,59,38,.7)}70%{box-shadow:0 0 0 10px rgba(230,59,38,0)}100%{box-shadow:0 0 0 0 rgba(230,59,38,0)}}
 @keyframes slide{to{transform:translateX(-50%)}}
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
@@ -282,7 +290,7 @@ footer a:hover{color:#fff}
   .vids{gap:12px}
   .vid .cap{padding:12px 12px 14px;font-size:12.5px}
   .vid .cap b{font-size:14px}
-  .final .box{grid-template-columns:1fr;padding:34px 26px}
+  .final .box{grid-template-columns:1fr;padding:30px 24px}
   .foot{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
@@ -305,10 +313,14 @@ footer a:hover{color:#fff}
   .field label{font-size:11.5px}
   .field input,.field select,.field textarea{font-size:14px;padding:11px 10px}
   .svc span{font-size:13px;padding:8px 12px}
-  .eq-grid{grid-template-columns:1fr 1fr;gap:10px}
-  .eq{padding:14px 8px 12px;border-radius:16px}
-  .eq img{height:78px}
-  .eq span{font-size:11px;padding:5px 9px}
+  .eq-grid{grid-template-columns:1fr 1fr;gap:22px 10px}
+  .eq.up{flex-direction:column}
+  .eq.up .ln::after{display:none}
+  .eq.up .ln::before{content:"";position:absolute;left:50%;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(230,59,38,.18);transform:translateX(-50%)}
+  .eq img{height:82px}
+  .eq .ln{height:20px}
+  .eq .lab{font-size:11px;padding:5px 8px 5px 5px;gap:6px;white-space:normal;text-align:left}
+  .eq .lab i{font-size:10px;padding:2px 5px}
   .track div{width:108px;height:108px}
   .ind-grid{grid-template-columns:1fr 1fr;gap:10px}
   .ic .tx{padding:10px 11px 12px}
@@ -325,6 +337,18 @@ footer a:hover{color:#fff}
   .certs{grid-template-columns:repeat(3,1fr);gap:10px}
   .cert b{font-size:11.5px;margin-top:8px;line-height:1.3}
   .foot{grid-template-columns:1fr}
+  .final{padding:0 0 30px}
+  .final .box{padding:24px 18px;gap:18px;border-radius:20px}
+  .final h2{font-size:23px}
+  .final p{font-size:14.5px}
+  .final .btn{margin-top:14px;width:100%}
+  .final .nums{grid-template-columns:1fr 1fr;gap:8px}
+  .final .nums a{padding:10px;gap:8px;border-radius:12px}
+  .final .nums a.js-wa{grid-column:span 2;justify-content:center}
+  .final .nums svg{width:18px;height:18px}
+  .final .nums b{font-size:14.5px;white-space:nowrap}
+  .final .nums small{font-size:11px}
+  .mt-cta .btn{width:100%;white-space:normal}
   .mbar{display:grid}
   .wa-float{display:none}
   footer{padding-bottom:96px}
@@ -503,51 +527,6 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<!-- EQUIPMENT -->
-<section class="equip" id="systems">
-  <div class="wrap">
-    <div class="head center reveal">
-      <span class="tag">What we supply &amp; install</span>
-      <h2>Complete fire alarm equipment — one team</h2>
-      <p>Conventional and addressable systems, with every device installed and tested by our own team.</p>
-    </div>
-    <div class="eq-grid">
-      <div class="eq reveal"><img src="assets/3d/smoke-detector.svg" alt="Smoke Detector" loading="lazy" width="200" height="170"><span>Smoke Detector</span></div>
-      <div class="eq reveal"><img src="assets/3d/heat-detector.svg" alt="Heat Detector" loading="lazy" width="200" height="170"><span>Heat Detector</span></div>
-      <div class="eq reveal"><img src="assets/3d/multi-sensor.svg" alt="Multi-Sensor Detector" loading="lazy" width="200" height="170"><span>Multi-Sensor Detector</span></div>
-      <div class="eq reveal"><img src="assets/3d/beam-detector.svg" alt="Beam Detector" loading="lazy" width="200" height="170"><span>Beam Detector</span></div>
-      <div class="eq reveal"><img src="assets/3d/call-point.svg" alt="Manual Call Point" loading="lazy" width="200" height="170"><span>Manual Call Point</span></div>
-      <div class="eq reveal"><img src="assets/3d/hooter.svg" alt="Hooter / Sounder" loading="lazy" width="200" height="170"><span>Hooter / Sounder</span></div>
-      <div class="eq reveal"><img src="assets/3d/response-indicator.svg" alt="Response Indicator" loading="lazy" width="200" height="170"><span>Response Indicator</span></div>
-      <div class="eq reveal"><img src="assets/3d/control-panel.svg" alt="Fire Alarm Panel" loading="lazy" width="200" height="170"><span>Fire Alarm Panel</span></div>
-      <div class="eq reveal"><img src="assets/3d/battery.svg" alt="Backup Battery" loading="lazy" width="200" height="170"><span>Backup Battery</span></div>
-      <div class="eq reveal"><img src="assets/3d/cable.svg" alt="Fire Alarm Cable" loading="lazy" width="200" height="170"><span>Fire Alarm Cable</span></div>
-    </div>
-    <div class="codes"><span>NBC Part 4</span><span>IS 2189</span><span>Local Fire Authority norms</span><span>Fire NOC-ready documents</span></div>
-    <div class="mt-cta"><a href="#quote" class="btn btn-red">Get a Quote for Your Building <svg><use href="#i-arrow"/></svg></a></div>
-  </div>
-</section>
-
-<!-- INDUSTRIES -->
-<section class="ind">
-  <div class="wrap">
-    <div class="head center reveal">
-      <span class="tag">Industries we serve</span>
-      <h2>Fire alarm systems for every type of building</h2>
-    </div>
-    <div class="ind-grid">
-      <div class="ic reveal"><div class="ph"><img src="assets/img/ind-hospital2.webp" alt="Hospitals and Clinics" loading="lazy" width="640" height="427"></div><div class="tx"><b>Hospitals &amp; Clinics</b><span>NABH-ready detection</span></div></div>
-      <div class="ic reveal"><div class="ph"><img src="assets/img/ind-hotel.webp" alt="Hotels and Resorts" loading="lazy" width="640" height="427"></div><div class="tx"><b>Hotels &amp; Resorts</b><span>Rooms, kitchens &amp; banquets</span></div></div>
-      <div class="ic reveal"><div class="ph"><img src="assets/img/ind-school.webp" alt="Schools and Colleges" loading="lazy" width="640" height="427"></div><div class="tx"><b>Schools &amp; Colleges</b><span>Classrooms, labs &amp; hostels</span></div></div>
-      <div class="ic reveal"><div class="ph"><img src="assets/img/ind-factory.webp" alt="Factories and Plants" loading="lazy" width="640" height="427"></div><div class="tx"><b>Factories &amp; Plants</b><span>Production &amp; process areas</span></div></div>
-      <div class="ic reveal"><div class="ph"><img src="assets/img/ind-warehouse.webp" alt="Warehouses" loading="lazy" width="640" height="427"></div><div class="tx"><b>Warehouses</b><span>Beam detection, high ceilings</span></div></div>
-      <div class="ic reveal"><div class="ph"><img src="assets/img/ind-mall.webp" alt="Malls and Showrooms" loading="lazy" width="640" height="427"></div><div class="tx"><b>Malls &amp; Showrooms</b><span>Retail floors &amp; parking</span></div></div>
-      <div class="ic reveal"><div class="ph"><img src="assets/img/ind-office.webp" alt="Offices and Govt." loading="lazy" width="640" height="427"></div><div class="tx"><b>Offices &amp; Govt.</b><span>Commercial &amp; institutional</span></div></div>
-      <div class="ic reveal"><div class="ph"><img src="assets/img/ind-residential.webp" alt="Residential Societies" loading="lazy" width="640" height="427"></div><div class="tx"><b>Residential Societies</b><span>High-rise towers</span></div></div>
-    </div>
-  </div>
-</section>
-
 <!-- TRUST -->
 <section class="trust" id="trust">
   <div class="wrap">
@@ -570,6 +549,50 @@ footer a:hover{color:#fff}
         <div class="rev reveal"><div class="stars">★★★★★</div><p>“Good fire safety services in reasonable price. Installation team are very good and polite and given a detailed demo.”</p><div class="who"><i>S</i><span><b>Shraddha Agrawal</b> · Google review</span></div></div>
         <div class="rev reveal"><div class="stars">★★★★★</div><p>“The best service is MSD Engineering, the fire team Hari Bahadur &amp; Jayaprakash Divya.”</p><div class="who"><i>D</i><span><b>Dheeraj Sahu</b> · Google review</span></div></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPMENT -->
+<section class="equip" id="systems">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="tag">What we supply &amp; install</span>
+      <h2>Complete fire alarm equipment — one team</h2>
+      <p>Conventional and addressable systems, with every device installed and tested by our own team.</p>
+    </div>
+    <div class="eq-grid">
+      <div class="eq up reveal"><img src="assets/3d/smoke-detector.svg" alt="Smoke Detector" loading="lazy" width="200" height="170"><span class="ln" aria-hidden="true"></span><span class="lab"><i>01</i>Smoke Detector</span></div>
+      <div class="eq down reveal"><img src="assets/3d/heat-detector.svg" alt="Heat Detector" loading="lazy" width="200" height="170"><span class="ln" aria-hidden="true"></span><span class="lab"><i>02</i>Heat Detector</span></div>
+      <div class="eq up reveal"><img src="assets/3d/multi-sensor.svg" alt="Multi-Sensor Detector" loading="lazy" width="200" height="170"><span class="ln" aria-hidden="true"></span><span class="lab"><i>03</i>Multi-Sensor Detector</span></div>
+      <div class="eq down reveal"><img src="assets/3d/beam-detector.svg" alt="Beam Detector" loading="lazy" width="200" height="170"><span class="ln" aria-hidden="true"></span><span class="lab"><i>04</i>Beam Detector</span></div>
+      <div class="eq up reveal"><img src="assets/3d/call-point.svg" alt="Manual Call Point" loading="lazy" width="200" height="170"><span class="ln" aria-hidden="true"></span><span class="lab"><i>05</i>Manual Call Point</span></div>
+      <div class="eq down reveal"><img src="assets/3d/hooter.svg" alt="Hooter / Sounder" loading="lazy" width="200" height="170"><span class="ln" aria-hidden="true"></span><span class="lab"><i>06</i>Hooter / Sounder</span></div>
+      <div class="eq up reveal"><img src="assets/3d/response-indicator.svg" alt="Response Indicator" loading="lazy" width="200" height="170"><span class="ln" aria-hidden="true"></span><span class="lab"><i>07</i>Response Indicator</span></div>
+      <div class="eq down reveal"><img src="assets/3d/control-panel.svg" alt="Fire Alarm Panel" loading="lazy" width="200" height="170"><span class="ln" aria-hidden="true"></span><span class="lab"><i>08</i>Fire Alarm Panel</span></div>
+      <div class="eq up reveal"><img src="assets/3d/battery.svg" alt="Backup Battery" loading="lazy" width="200" height="170"><span class="ln" aria-hidden="true"></span><span class="lab"><i>09</i>Backup Battery</span></div>
+      <div class="eq down reveal"><img src="assets/3d/cable.svg" alt="Fire Alarm Cable" loading="lazy" width="200" height="170"><span class="ln" aria-hidden="true"></span><span class="lab"><i>10</i>Fire Alarm Cable</span></div>
+    </div>
+    <div class="mt-cta"><a href="#quote" class="btn btn-red">Get a Quote for Your Building <svg><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="ind">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="tag">Industries we serve</span>
+      <h2>Fire alarm systems for every type of building</h2>
+    </div>
+    <div class="ind-grid">
+      <div class="ic reveal"><div class="ph"><img src="assets/img/ind-hospital2.webp" alt="Hospitals and Clinics" loading="lazy" width="640" height="427"></div><div class="tx"><b>Hospitals &amp; Clinics</b><span>NABH-ready detection</span></div></div>
+      <div class="ic reveal"><div class="ph"><img src="assets/img/ind-hotel.webp" alt="Hotels and Resorts" loading="lazy" width="640" height="427"></div><div class="tx"><b>Hotels &amp; Resorts</b><span>Rooms, kitchens &amp; banquets</span></div></div>
+      <div class="ic reveal"><div class="ph"><img src="assets/img/ind-school.webp" alt="Schools and Colleges" loading="lazy" width="640" height="427"></div><div class="tx"><b>Schools &amp; Colleges</b><span>Classrooms, labs &amp; hostels</span></div></div>
+      <div class="ic reveal"><div class="ph"><img src="assets/img/ind-factory.webp" alt="Factories and Plants" loading="lazy" width="640" height="427"></div><div class="tx"><b>Factories &amp; Plants</b><span>Production &amp; process areas</span></div></div>
+      <div class="ic reveal"><div class="ph"><img src="assets/img/ind-warehouse.webp" alt="Warehouses" loading="lazy" width="640" height="427"></div><div class="tx"><b>Warehouses</b><span>Beam detection, high ceilings</span></div></div>
+      <div class="ic reveal"><div class="ph"><img src="assets/img/ind-mall.webp" alt="Malls and Showrooms" loading="lazy" width="640" height="427"></div><div class="tx"><b>Malls &amp; Showrooms</b><span>Retail floors &amp; parking</span></div></div>
+      <div class="ic reveal"><div class="ph"><img src="assets/img/ind-office.webp" alt="Offices and Govt." loading="lazy" width="640" height="427"></div><div class="tx"><b>Offices &amp; Govt.</b><span>Commercial &amp; institutional</span></div></div>
+      <div class="ic reveal"><div class="ph"><img src="assets/img/ind-residential.webp" alt="Residential Societies" loading="lazy" width="640" height="427"></div><div class="tx"><b>Residential Societies</b><span>High-rise towers</span></div></div>
     </div>
   </div>
 </section>

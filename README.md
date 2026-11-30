@@ -28,7 +28,7 @@ Vercel, GitHub Pages, Hostinger etc.) and use that URL as the ad's destination.
 
 ## Sections
 Hero (headline + lead form) → Client logo marquee → Project videos (muted, 3 in a row on mobile) →
-Systems (Conventional vs Addressable diagrams + devices) → Industries →
-Why trust us (certificates + Google reviews) → FAQ → Final CTA → Footer.
-Sticky Call / WhatsApp / FREE Survey bar on mobile. Montserrat headings, Safety Red accents —
+Why trust us (certificates + Google reviews) → Equipment (10 devices with diagram-style labels) →
+Industries (photos) → FAQ → Final CTA → Footer.
+Sticky Call / WhatsApp / FREE Survey bar on mobile. Montserrat headings, brand navy + Safety Red —
 deliberately different from the Hydrant & Sprinkler page.

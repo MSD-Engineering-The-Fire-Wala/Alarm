@@ -1,5 +1,7 @@
 # Fire Alarm System Installation – Landing Page (The Fire Wala)
 
+Live: https://firewala-alarm.vercel.app
+
 Single-page, mobile-first landing page for Meta (Facebook / Instagram) ads promoting
 MSD Engineering – The Fire Wala's **Fire Alarm System Installation** service.
 
